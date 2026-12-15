@@ -85,7 +85,7 @@ function creditsBlock(){
     <p>Ideato e sviluppato da <b>Emilia Sera</b> · <a href="https://www.edugem.it" target="_blank" rel="noopener noreferrer">www.edugem.it</a></p>
     <p>© 2026 Emilia Sera · Licenza <b>CC BY-NC-SA 4.0</b></p>
     <p>Attribuzione consigliata: <i>“AI Game Debate · DOCENTI — Emilia Sera, www.edugem.it — CC BY-NC-SA 4.0”</i>.</p>
-    <p>Fonte di ispirazione: dispositivo a ruoli PRO/CONTRO ispirato al kit DRANE Occitanie (CC0). Situazioni, testi delle carte, rotazione dei ruoli, meccanica PRIMA/DOPO, sistema Jolly e materiali del progetto sono stati rielaborati e sviluppati per AI Game Debate.</p>
+    <p>Fonte di ispirazione: dispositivo a ruoli PRO/CONTRO ispirato al kit «Débattre des enjeux éthiques de l’intelligence artificielle», DRANE Occitanie, 2025. Situazioni, testi delle carte, rotazione dei ruoli, meccanica PRIMA/DOPO, sistema Jolly e materiali del progetto sono stati rielaborati e sviluppati per AI Game Debate.</p>
   </aside>`;
 }
 function shell(content,showTop=true){let top="";if(showTop&&state.fase!=="setup"&&state.fase!=="ranking"&&state.fase!=="diario"&&state.fase!=="fine"){top=`<div class="topbar"><div class="row">${triLogo(28)}<b>ROUND ${state.round+1}/3</b></div><div class="scores">${state.nomi.map((n,i)=>`<span class="score">${esc(n)}: <b style="color:var(--oro)">${state.punti[i]}</b></span>`).join("")}</div></div>`} app.innerHTML=top+content;window.scrollTo(0,0)}
