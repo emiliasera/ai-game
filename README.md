@@ -1,4 +1,4 @@
-# AI Game Circle e AI Game Debate
+# AI Game Circle e AI Game Debate · Edizione 2027
 
 Quattro giochi di discussione per parlare di intelligenza artificiale a scuola e nella formazione dei docenti. Fanno parte di **EduGem**, il progetto di didattica digitale di Emilia Sera ([edugem.it](https://www.edugem.it)).
 
@@ -23,13 +23,13 @@ Le estensioni .html e .html.html aprono la stessa edizione. Il doppio nome conse
 
 ## Quadri di riferimento
 
-A ogni situazione è abbinata una competenza di tre quadri. Gli abbinamenti sono proposte didattiche dell’autrice.
+Ogni situazione rimanda a una competenza di ciascuno dei tre quadri di riferimento. Gli abbinamenti sono proposte didattiche dell’autrice.
 
 - **AILit Framework**, OECD e Unione europea (2026)
 - **DigComp 3.0**, Commissione europea, JRC
 - **DigCompEdu**, Commissione europea, JRC
 
-I collegamenti ai documenti sono nella finestra «Crediti e licenza» delle app.
+I collegamenti ai documenti sono nella finestra «Crediti e attribuzioni» delle app.
 
 ## Dati personali
 
@@ -41,13 +41,9 @@ I collegamenti ai documenti sono nella finestra «Crediti e licenza» delle app.
 
 La scuola resta responsabile delle verifiche previste per gli strumenti che adotta.
 
-## Crediti e rielaborazione
+## Crediti e attribuzioni
 
-Emilia Sera ha sviluppato i quattro percorsi didattici, le situazioni e i materiali in italiano, le applicazioni digitali e le specifiche modalità di gioco, tra cui l’organizzazione in tre ruoli e la doppia votazione del *Debate*.
-
-Le prime versioni hanno adattato in italiano alcune formulazioni e situazioni del kit «Débattre des enjeux éthiques de l’intelligence artificielle» della DRANE Occitanie. Emilia Sera ha rielaborato i materiali per la scuola italiana. Il progetto è indipendente. Le licenze EduGem si applicano ai soli elementi di cui l’autrice detiene i diritti.
-
-[Consulta il kit originario della DRANE Occitanie](https://drane.region-academique-occitanie.fr/debat-ethique-IA). Il progetto non è patrocinato dalla DRANE. Le fonti esterne conservano le condizioni dei rispettivi titolari.
+Ideazione del progetto EduGem, progettazione didattica e sviluppo delle applicazioni a cura di Emilia Sera. Il progetto trae ispirazione dal kit pedagogico [«Débattre des enjeux éthiques de l’intelligence artificielle»](https://drane.region-academique-occitanie.fr/debat-ethique-IA) della DRANE Occitanie, dal quale sono stati ripresi e rielaborati alcuni elementi. Le attività sono state sviluppate per il contesto scolastico italiano, con riferimento ai framework AILit, DigComp 3.0 e DigCompEdu.
 
 ## Condizioni di utilizzo
 
@@ -61,4 +57,4 @@ Il riepilogo non sostituisce i testi delle licenze. Per gli utilizzi commerciali
 
 ---
 
-Versione 4.1, aggiornata il 23 dicembre 2026 · © 2026 Emilia Sera
+Edizione 2027 · Revisione normativa del 23 dicembre 2026 · © 2026 Emilia Sera
