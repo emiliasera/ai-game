@@ -1,0 +1,132 @@
+/* EduApp — stile comune della serie (Emilia Sera · www.edugem.it)
+   Palette di EduStory, caratteri Fredoka (titoli) e Nunito (testo), Atkinson Hyperlegible per l'alta leggibilità.
+   I font sono nella cartella fonts/: nessun font esterno, nessun CDN. */
+
+@font-face{font-family:"Fredoka";src:url("../fonts/fredoka.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Nunito";src:url("../fonts/nunito.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url("../fonts/nunito-italic.woff2") format("woff2");font-weight:200 1000;font-style:italic;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url("../fonts/atkinson.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url("../fonts/atkinson-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --ink:#2b2a4c; --ink-2:#4a4778; --coral:#c8462a; --coral-d:#a8381f; --sun:#f2b134; --teal:#23786f; --plum:#6b4e8c; --sky:#bfe3ee;
+  --paper:#fffdf8; --cream:#fbf5e9; --bg:#f4ebd9; --line:#e6d9bf; --muted:#615c7a; --ok:#2e7d57; --warn:#8a5200; --err:#b3261e;
+  --radius:22px; --shadow:0 2px 0 #e3d4b4,0 14px 34px rgba(90,64,20,.10);
+  --ui:"Nunito","Trebuchet MS",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --display:"Fredoka","Nunito","Trebuchet MS",system-ui,sans-serif;
+  --fs:1.05rem;            /* dimensione del testo: la cambia il pannello Impostazioni */
+  --tap:48px;              /* bersaglio minimo per dita e LIM */
+  --kicker-bg:rgba(255,255,255,.7); --glow:rgba(191,227,238,.7); --stella-vuota:#e6d9bf;
+  color-scheme:light;
+}
+/* fasce d'età: data-eta sul <body> */
+body[data-eta="infanzia"]{--fs:1.35rem;--tap:72px;--radius:28px}
+body[data-eta="primaria"]{--fs:1.15rem;--tap:56px}
+body[data-eta="secondaria1"]{--fs:1.05rem;--tap:48px}
+body[data-eta="secondaria2"],body[data-eta="docenti"]{--fs:1rem;--tap:44px;--radius:16px}
+
+/* tema scuro: automatico o scelto */
+html[data-tema="scuro"]{color-scheme:dark;--ink:#f3eee2;--ink-2:#d9d2c2;--paper:#24233f;--cream:#2c2b4a;--bg:#1b1a30;--line:#3d3b63;--muted:#bdb6cf;--sky:#2f5d6b;--shadow:0 2px 0 #12112a,0 14px 34px rgba(0,0,0,.35);--coral:#e0664a;--coral-d:#b4492f;--teal:#3fa597;--plum:#b496d6;--ok:#5cc08d;--warn:#f2b134;--err:#ff8a80;--kicker-bg:rgba(255,255,255,.1);--glow:rgba(63,165,151,.16);--stella-vuota:#5a5780}
+@media (prefers-color-scheme:dark){html:not([data-tema="chiaro"]){color-scheme:dark;--ink:#f3eee2;--ink-2:#d9d2c2;--paper:#24233f;--cream:#2c2b4a;--bg:#1b1a30;--line:#3d3b63;--muted:#bdb6cf;--sky:#2f5d6b;--shadow:0 2px 0 #12112a,0 14px 34px rgba(0,0,0,.35);--coral:#e0664a;--coral-d:#b4492f;--teal:#3fa597;--plum:#b496d6;--ok:#5cc08d;--warn:#f2b134;--err:#ff8a80;--kicker-bg:rgba(255,255,255,.1);--glow:rgba(63,165,151,.16);--stella-vuota:#5a5780}}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--ui);font-size:var(--fs);color:var(--ink);line-height:1.6;background:var(--bg) radial-gradient(rgba(43,42,76,.045) 1px,transparent 1.5px) 0 0/22px 22px;min-height:100vh}
+html[data-carattere="leggibile"] body{--ui:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;--display:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;letter-spacing:.02em;word-spacing:.08em;line-height:1.75}
+html[data-maiuscolo="si"] .testo-alunno{text-transform:uppercase;letter-spacing:.04em}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+a{color:var(--plum);font-weight:700}
+img{max-width:100%;height:auto}
+
+/* ---------- intestazione ---------- */
+.app-head{position:relative;padding:22px 18px 46px;overflow:hidden;background:radial-gradient(ellipse 38% 70% at 80% 50%,var(--glow),transparent 70%),linear-gradient(180deg,var(--paper),var(--cream))}
+.app-head::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--bg);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 30' preserveAspectRatio='none'%3E%3Cpath d='M0 18 C 80 4 140 26 230 14 S 380 2 470 16 S 640 28 740 12 S 900 4 990 18 S 1130 26 1200 10 V30 H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 30' preserveAspectRatio='none'%3E%3Cpath d='M0 18 C 80 4 140 26 230 14 S 380 2 470 16 S 640 28 740 12 S 900 4 990 18 S 1130 26 1200 10 V30 H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.app-head .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.82em;color:var(--plum);background:var(--kicker-bg);border-radius:999px;padding:3px 12px;width:max-content}
+.app-head h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.05;margin:8px 0 4px}
+.app-head h1 .e{color:var(--coral)}
+.app-head p{margin:0;max-width:44ch;color:var(--ink-2)}
+.head-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+/* trattini EduGem: cinque segni colorati sotto i titoli */
+.trattini{display:flex;gap:6px;margin:10px 0 2px}
+.trattini i{display:block;width:26px;height:6px;border-radius:6px;background:var(--coral);transform:rotate(-4deg)}
+.trattini i:nth-child(2){background:var(--sun);transform:rotate(3deg)}
+.trattini i:nth-child(3){background:var(--teal);transform:rotate(-2deg)}
+.trattini i:nth-child(4){background:var(--plum);transform:rotate(4deg)}
+.trattini i:nth-child(5){background:var(--sky);transform:rotate(-3deg)}
+
+/* ---------- impaginazione ---------- */
+main{max-width:1100px;margin:0 auto;padding:6px 16px 40px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card h2{font-family:var(--display);font-weight:600;margin:0 0 6px;font-size:1.45em}
+.grid{display:grid;gap:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ---------- pulsanti ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:800;background:var(--paper);color:var(--ink);min-height:var(--tap);min-width:var(--tap);transition:transform .08s,background .15s;touch-action:manipulation}
+a.btn{text-decoration:none}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 3px 0 var(--coral-d)}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.ghost{background:transparent}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.btn .ico{font-size:1.15em;line-height:1}
+.btn.tondo{border-radius:50%;padding:0}
+
+/* ---------- attività ---------- */
+.consegna{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border-radius:16px;padding:12px 14px;margin:10px 0 14px}
+.consegna p{margin:0;flex:1;font-weight:700}
+.scelte{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.scelta{min-height:calc(var(--tap) + 12px);border:3px solid var(--line);background:var(--paper);border-radius:18px;padding:10px 14px;font-weight:800;text-align:left;display:flex;align-items:center;gap:10px}
+.scelta:hover{border-color:var(--sun)}
+.scelta.giusta{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
+.scelta.sbagliata{border-color:var(--err);background:color-mix(in srgb,var(--err) 10%,var(--paper))}
+.esito{min-height:1.6em;margin-top:12px;font-weight:800}
+.esito.ok{color:var(--ok)} .esito.no{color:var(--err)}
+.aiuto{background:color-mix(in srgb,var(--sun) 22%,var(--paper));border-radius:14px;padding:10px 14px;margin-top:10px}
+
+/* stelle e badge */
+.stelle{display:inline-flex;gap:2px;font-size:1.3em;letter-spacing:1px}
+.stelle .s{color:var(--stella-vuota)} .stelle .s.on{color:var(--sun)}
+.livelli{display:flex;gap:8px;flex-wrap:wrap}
+.livello{min-width:var(--tap);min-height:var(--tap);border-radius:14px;border:2px solid var(--line);background:var(--paper);font-weight:800}
+.livello[aria-current="true"]{border-color:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 25%,transparent)}
+.livello.fatto{background:color-mix(in srgb,var(--teal) 16%,var(--paper))}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--cream);border:1px dashed var(--plum);padding:4px 12px;font-weight:800;color:var(--plum)}
+
+/* ---------- pannelli (Impostazioni, Per il docente) ---------- */
+.pannello{position:fixed;inset:0;z-index:80;background:rgba(27,26,48,.55);display:grid;place-items:center;padding:14px}
+.pannello .box{background:var(--paper);color:var(--ink);border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.35);width:min(720px,100%);max-height:92vh;overflow:auto;padding:20px 22px}
+.pannello .box h2{font-family:var(--display);margin:0 0 4px}
+.pannello .chiudi{float:right}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.seg button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:700;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+label.f{display:block;font-weight:800;margin-top:6px}
+select{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper);max-width:100%}
+.pannello select{display:block;min-height:44px}
+.nota{color:var(--muted);font-size:.9em}
+.docente h3{font-family:var(--display);font-weight:600;margin:16px 0 4px;color:var(--plum)}
+.docente ul,.docente ol{padding-left:1.2em}
+.chiedi-box p{white-space:pre-line}
+
+/* ---------- piè di pagina ---------- */
+footer.firma{max-width:1100px;margin:0 auto;padding:18px 16px 30px;color:var(--muted);font-size:.85em;text-align:center}
+footer.firma a{color:inherit}
+
+/* ---------- movimento ---------- */
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.pop{animation:pop .35s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html[data-movimento="ridotto"] *{animation:none!important;transition:none!important}
+
+@media (max-width:640px){.app-head .wrap{grid-template-columns:1fr}.head-tools{justify-content:flex-start}.head-tools svg,.head-tools img{display:none}}
+@media print{.app-head::after,.head-tools,.pannello,footer.firma{display:none}body{background:#fff}}

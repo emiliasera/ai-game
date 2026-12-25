@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commento alle carte · EduApp</title>
+<meta name="claude:search" content="App di consultazione per docenti: 124 situazioni da discutere sull’AI a scuola, divise per mazzo e per argomento, con un commento non ufficiale. Si cerca una carta per codice, titolo o parola, si legge la storia e poi si apre il commento.">
+<meta name="description" content="Commento non ufficiale alle 124 situazioni di AI Game Circle e AI Game Debate, per docenti e formatori.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8462a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/eduapp.css">
+<style>
+.avviso{position:sticky;top:0;z-index:20;background:var(--sun);color:#2b2a4c;font-size:.92em;border-bottom:2px solid #2b2a4c}
+.avviso summary{max-width:1100px;margin:0 auto;padding:8px 16px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;list-style:none}
+.avviso summary::-webkit-details-marker{display:none}
+.avviso summary u{font-weight:700;margin-left:auto}
+.avviso div{max-width:1100px;margin:0 auto;padding:0 16px 12px;max-height:50vh;overflow:auto}.avviso p{margin:0 0 6px;max-width:75ch}
+main{max-width:1100px}
+.hero{width:190px;height:auto}
+.kids{--c:#8a5200;--v:#f2b134}.junior{--c:#23786f;--v:#23786f}.teens{--c:#6b4e8c;--v:#6b4e8c}.docenti{--c:#c8462a;--v:#c8462a}
+.cerca{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.cerca>div{flex:1 1 260px}.cerca input{width:100%;min-height:52px;border:2px solid var(--ink-2);border-radius:14px;padding:8px 14px;background:var(--paper);font-size:1.1em}
+.cerca label{font-weight:800;display:block;margin-bottom:4px}
+.filtri{display:grid;gap:4px;margin-top:14px}.filtri b{font-size:.92em}.filtri .seg{margin:0 0 8px}.filtri .seg button{min-height:44px}
+.lista{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}
+.voce{width:100%;height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:10px 12px;min-height:64px}
+.voce:hover{border-color:var(--ink-2)}
+.cod{font-family:var(--display);font-weight:600;color:#fff;background:var(--c);border-radius:10px;padding:8px 9px;line-height:1;min-width:52px;text-align:center}
+.voce .tt{font-weight:800;line-height:1.25}.voce small{color:var(--muted);display:block}
+.caut{display:inline-block;font-weight:800;font-size:.8em;border:2px solid currentColor;color:var(--err);border-radius:999px;padding:1px 10px;white-space:nowrap}
+.vuoto{padding:18px 0}
+.storia{border:3px solid var(--v);border-radius:20px;padding:18px 20px;margin:14px 0;background:var(--paper);font-size:1.12em;max-width:760px}
+.storia p{margin:0 0 10px}.storia .dom{font-family:var(--display);font-weight:600;font-size:1.15em;line-height:1.35;margin:0}
+.testa{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.testa h2{margin:0;font-family:var(--display);font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15;flex:1 1 220px}
+.testa .cod{font-size:1.3em}
+.sotto{color:var(--muted);margin:6px 0 0}
+.commento{max-width:760px}.commento h3,.tema h3{font-family:var(--display);font-weight:600;margin:20px 0 2px;color:var(--plum)}
+.commento p{margin:0 0 8px}
+.ragioni{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:0 26px}
+.fin{border-top:2px dashed var(--line);margin-top:18px}
+.fin p{font-size:1.12em;font-weight:700}
+details.norme{border:2px solid var(--line);border-radius:14px;margin:12px 0;max-width:760px}
+details.norme>summary{cursor:pointer;font-weight:800;padding:12px 16px;min-height:44px}
+details.norme>div{padding:0 16px 8px}
+.tema p,.tema li{max-width:75ch}.tema li,.norme li{margin-bottom:6px;overflow-wrap:anywhere}.tema ul:not(.lista),.norme ul{padding-left:1.2em}
+.passi{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px;border-top:2px solid var(--line);padding-top:14px}
+.passi .btn{flex:0 1 auto;max-width:100%;white-space:normal}
+.prep{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}.prep input{width:22px;height:22px;flex:none;accent-color:var(--teal)}
+.testa{margin-top:14px}.tema>h2{margin:14px 0 0;line-height:1.2}.prep{margin:10px 0 4px}.cod{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+@media(max-width:640px){.avviso{font-size:.84em}.avviso summary{display:block;padding:6px 14px;line-height:1.4}.avviso summary u{margin-left:4px}}
+.solo-stampa{display:none}
+@media(prefers-color-scheme:dark){html:not([data-tema="chiaro"]) .teens{--c:#8a6bb0}}
+@media print{.avviso summary u,.avviso div,.niente-stampa,.app-head{display:none!important}.avviso{position:static;background:none;border:1.5pt solid #000}.card{border:0;box-shadow:none;padding:0}.solo-stampa{display:block;font-size:9pt}body{color:#000;font-size:11pt}.storia,.commento section{break-inside:avoid}main{padding:0}}
+</style>
+<script>window.EDUAPP = { chiave:"commento-carte", nome:"Commento alle carte", lingua:"it-IT" };</script>
+</head>
+<body data-eta="docenti">
+<a class="sr-only" href="#inizio">Vai alla ricerca</a>
+
+<header class="app-head">
+  <div class="wrap">
+    <div>
+      <span class="kicker">EduApp · AI Game Circle e AI Game Debate</span>
+      <h1>Commento alle carte</h1>
+      <p>124 situazioni da discutere, commentate una per una. Gioca prima la carta, poi apri il commento.</p>
+      <div class="trattini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="head-tools">
+      <svg class="hero" viewBox="0 0 200 130" aria-hidden="true"><ellipse cx="100" cy="118" rx="78" ry="9" fill="#bfe3ee" opacity=".7"/><g stroke="#2b2a4c" stroke-width="2.5"><rect x="70" y="20" width="60" height="86" rx="9" fill="#f2b134" transform="rotate(-30 100 120)"/><rect x="70" y="18" width="60" height="86" rx="9" fill="#23786f" transform="rotate(-10 100 120)"/><rect x="70" y="18" width="60" height="86" rx="9" fill="#6b4e8c" transform="rotate(10 100 120)"/><rect x="70" y="20" width="60" height="86" rx="9" fill="#fffdf8" transform="rotate(30 100 120)"/></g><g transform="rotate(30 100 120)" fill="none" stroke="#c8462a" stroke-width="4" stroke-linecap="round"><path d="M80 38h40M80 50h32M80 62h37"/><path d="M82 78h36v14H98l-8 7v-7h-8z" fill="#c8462a" stroke-width="2"/></g></svg>
+      <div class="row">
+        <button type="button" class="btn" data-azione="docente"><span class="ico" aria-hidden="true">🧑‍🏫</span> Come si usa</button>
+        <button type="button" class="btn tondo" data-azione="impostazioni" aria-label="Impostazioni"><span class="ico" aria-hidden="true">⚙️</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<details class="avviso">
+  <summary><span><strong>Commento non ufficiale.</strong> È solo un’interpretazione e può contenere errori.</span><u>Leggi l’avviso</u></summary>
+  <div>
+    <p>Questi testi sono un’interpretazione personale dell’autrice, a scopo didattico. Non vengono dal Ministero, dal Garante della privacy, dalla Commissione europea o da un’altra autorità, e nessuno di loro li ha approvati.</p>
+    <p>Possono contenere errori o parti superate, perché le norme sull’AI cambiano spesso. Non usarli come risposta certa né come parere legale: prima di decidere su un caso reale controlla i testi ufficiali e chiedi alla tua scuola.</p>
+  </div>
+</details>
+
+<main>
+  <section class="card" id="vista-elenco" aria-labelledby="inizio">
+    <h2 id="inizio" tabindex="-1">Trova la tua carta</h2>
+    <div class="cerca">
+      <div><label for="cerca">Codice, titolo o parola</label><input type="search" id="cerca" autocomplete="off" placeholder="Per esempio K09 oppure traduzione"></div>
+      <button type="button" class="btn" id="b-pulisci">Mostra tutte</button>
+    </div>
+    <div class="filtri">
+      <b id="l-mazzo">Mazzo</b><div class="seg" id="f-mazzo" role="group" aria-labelledby="l-mazzo"></div>
+      <b id="l-arg">Argomento</b><div class="seg" id="f-arg" role="group" aria-labelledby="l-arg"></div>
+    </div>
+    <div class="row" id="riga-tema" hidden><button type="button" class="btn teal" id="b-tema"></button></div>
+    <p class="nota" id="conta" role="status"></p>
+    <ul class="lista" id="lista"></ul>
+  </section>
+  <section class="card" id="vista-carta" hidden></section>
+  <section class="card tema" id="vista-tema" hidden></section>
+</main>
+
+<footer class="firma">
+  Commento alle carte · EduApp di <a href="https://www.edugem.it" target="_blank" rel="noopener">Emilia Sera · www.edugem.it</a> · Licenza CC BY-NC-SA 4.0 · Nessun dato raccolto. Testi aggiornati al 25 dicembre 2026.
+</footer>
+
+<template id="per-il-docente">
+  <h3>A che cosa serve</h3>
+  <p>Accompagna i mazzi di AI Game Circle (Kids e Junior) e AI Game Debate (Teens e Docenti). Per ogni situazione trovi un dettaglio da osservare, una ragione a favore, una contro, un consiglio per chi conduce e una domanda per continuare. Il commento non dice come votare.</p>
+  <h3>Come si usa in classe</h3>
+  <ol><li>Prima della partita cerca la carta e leggi il commento da solo. Se spunti «Sto preparando la partita» il commento si apre subito.</li><li>Durante la partita togli la spunta: sullo schermo si vedono solo la storia e la domanda.</li><li>Dopo il voto premi «Abbiamo giocato, apri il commento» e usa la domanda finale per la discussione.</li></ol>
+  <h3>Come si usa in un laboratorio per docenti</h3>
+  <p>Ogni gruppo sceglie un argomento, gioca due carte e poi legge «Le norme, come le ho lette». Il gruppo segna che cosa controllerebbe sul testo ufficiale prima di decidere nella propria scuola.</p>
+  <h3>Le carte «CON CAUTELA»</h3>
+  <p>Toccano temi che possono riguardare qualcuno da vicino. Leggi prima il consiglio per chi conduce e tieni pronta una carta di riserva.</p>
+  <h3>Che cosa si ottiene</h3>
+  <p>Ogni carta si può stampare con il pulsante «Stampa». Se il commento è chiuso, si stampano solo la storia e la domanda.</p>
+  <h3>Riferimenti</h3>
+  <p>In fondo a ogni argomento c’è l’elenco delle norme e delle pagine consultate, con i link e la data. I paragrafi citati nei commenti sono quelli del libro «Prima di decidere. AI literacy e giochi di discussione per la scuola».</p>
+  <h3>Leggere meglio</h3>
+  <p>In ⚙️ Impostazioni puoi ingrandire il testo, scegliere un carattere ad alta leggibilità, i colori scuri e la voce.</p>
+  <h3>Privacy</h3>
+  <p>L’app non chiede nomi né account e non invia dati. Nel browser restano solo le impostazioni e la spunta della preparazione. I link alle norme aprono altri siti.</p>
+  <h3>Crediti</h3>
+  <p>Testi e app di Emilia Sera, EduGem. Caratteri Fredoka, Nunito e Atkinson Hyperlegible con licenza SIL Open Font License 1.1.</p>
+</template>
+
+<script src="js/eduapp.js"></script>
+<script src="js/dati.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
