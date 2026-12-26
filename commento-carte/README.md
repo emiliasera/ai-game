@@ -13,7 +13,7 @@ Commento non ufficiale alle 124 situazioni di AI Game Circle e AI Game Debate, p
 - Il pulsante «Come si usa» contiene le indicazioni per la classe e per un laboratorio di formazione.
 
 ## Avviso
-Commento non ufficiale: è un’interpretazione a scopo didattico, può contenere errori e non sostituisce i testi di legge né un parere legale. Testi aggiornati al 25 dicembre 2026.
+Commento non ufficiale: è un’interpretazione a scopo didattico, può contenere errori e non sostituisce i testi di legge né un parere legale. Testi delle carte aggiornati al 26 dicembre 2026, norme consultate fino al 25 dicembre 2026.
 
 ## Incorporarla in un sito
 ```html
