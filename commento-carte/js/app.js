@@ -45,10 +45,10 @@ function disegnaCarta(c){
       <section class="fin"><h3>Una domanda per continuare</h3><p>${c.q}</p></section>
     </div>
     <div class="row niente-stampa">${ascolta("#testo-commento", "Ascolta il commento")}</div>
-    <details class="norme niente-stampa"><summary>Le norme di «${a.t}», come le ho lette</summary><div>${a.norme}<p><strong>${a.statoTit}</strong></p>${a.stato}</div></details>
+    <details class="norme niente-stampa"><summary>Le norme di «${a.t}», in breve</summary><div>${a.norme}<p><strong>${a.statoTit}</strong></p>${a.stato}</div></details>
   </div>
   <div class="row niente-stampa"><button type="button" class="btn" data-tema="${a.n}">Vai all’argomento</button><button type="button" class="btn" id="b-stampa" data-collaudo="salta">🖨️ Stampa</button></div>
-  <p class="solo-stampa">Commento non ufficiale, a scopo didattico: non sostituisce i testi di legge né un parere legale. © 2026 Emilia Sera · EduGem · CC BY-NC-SA 4.0 · Testi aggiornati al 25 dicembre 2026.</p>
+  <p class="solo-stampa">Commento non ufficiale, scritto con l’AI, a scopo didattico: non sostituisce i testi di legge né un parere legale. Giochi e progetto di Emilia Sera · EduGem · CC BY-NC-SA 4.0 · Testi delle carte aggiornati al 26 dicembre 2026.</p>
   <nav class="passi niente-stampa" aria-label="Altre carte">${prima ? `<button type="button" class="btn ghost" data-carta="${prima.id}">← ${prima.id} ${prima.t}</button>` : "<span></span>"}${dopo ? `<button type="button" class="btn ghost" data-carta="${dopo.id}">${dopo.id} ${dopo.t} →</button>` : ""}</nav>`;
   apri(prep);
 }
@@ -58,7 +58,7 @@ function apri(si){
 }
 function disegnaTema(a){
   $("#vista-tema").innerHTML = `<button type="button" class="btn ghost" data-torna>← Torna all’elenco</button>
-  <h2 tabindex="-1">${a.t}</h2><h3>Il nodo comune</h3>${a.nodo}<h3>Le norme, come le ho lette</h3>${a.norme}
+  <h2 tabindex="-1">${a.t}</h2><h3>Il nodo comune</h3>${a.nodo}<h3>Le norme, in breve</h3>${a.norme}
   ${a.gruppi.map((g, i) => `<h3>${g}</h3><ul class="lista">${CARTE.filter(c => c.a === a.n && c.gr === i).map(c => voce(c, true)).join("")}</ul>`).join("")}
   <h3>${a.statoTit}</h3>${a.stato}`;
 }

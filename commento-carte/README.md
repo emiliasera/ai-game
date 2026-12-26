@@ -1,6 +1,6 @@
 # Commento alle carte · EduApp
 
-Commento non ufficiale alle 124 situazioni di AI Game Circle e AI Game Debate, per docenti e formatori.
+Commento non ufficiale, scritto con l’AI, alle 124 situazioni di AI Game Circle e AI Game Debate, per docenti e formatori.
 
 **Apri l'app:** https://emiliasera.github.io/ai-game/commento-carte/
 
@@ -13,7 +13,7 @@ Commento non ufficiale alle 124 situazioni di AI Game Circle e AI Game Debate, p
 - Il pulsante «Come si usa» contiene le indicazioni per la classe e per un laboratorio di formazione.
 
 ## Avviso
-Commento non ufficiale: è un’interpretazione a scopo didattico, può contenere errori e non sostituisce i testi di legge né un parere legale. Testi delle carte aggiornati al 26 dicembre 2026, norme consultate fino al 25 dicembre 2026.
+Commento non ufficiale: è un’interpretazione prodotta da un sistema di AI su richiesta di Emilia Sera, autrice dei giochi, a scopo didattico, può contenere errori e non sostituisce i testi di legge né un parere legale. Testi delle carte aggiornati al 26 dicembre 2026, norme consultate fino al 25 dicembre 2026.
 
 ## Incorporarla in un sito
 ```html
