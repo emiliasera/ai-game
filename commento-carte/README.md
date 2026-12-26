@@ -23,6 +23,9 @@ Commento non ufficiale: è un’interpretazione prodotta da un sistema di AI su 
 ## Privacy
 L'app non chiede nomi, non usa cookie di terze parti, non contiene tracciamenti e non invia dati. Le impostazioni e la spunta della preparazione restano nella memoria del browser del dispositivo e si cancellano da ⚙️ › «Ricomincia da capo».
 
+## Crediti
+I giochi si ispirano al kit pedagogico [«Débattre des enjeux éthiques de l’intelligence artificielle»](https://drane.region-academique-occitanie.fr/debat-ethique-IA) della DRANE Occitanie, di cui adattano alcuni elementi. La licenza CC BY-NC-SA 4.0 riguarda solo i contenuti originali di Emilia Sera. Il progetto è indipendente dalla DRANE Occitanie.
+
 ## Licenze
 - App: © Emilia Sera · www.edugem.it · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it)
 - Caratteri Fredoka, Nunito e Atkinson Hyperlegible: SIL Open Font License 1.1 (vedi `fonts/LICENZE-FONT.txt`)
